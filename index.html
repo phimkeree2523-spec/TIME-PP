@@ -169,3 +169,4 @@ async function login(){const r=await sb.auth.signInWithPassword({email:$('em').v
 sb.auth.onAuthStateChange((_e,s)=>{s?load():loginView()});
 sb.auth.getSession().then(({data})=>{if(!data.session)loginView()});
 </script></body></html>
+
