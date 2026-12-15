@@ -1,264 +1,171 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ใบรายงานประจำวัน</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#185FA5">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="รายงานประจำวัน">
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทะเบียนเครื่องมือ</title>
 <style>
-:root{--bg:#F6F2FA;--card:#FFFFFF;--tx:#3B3A4A;--tx2:#7C7A8E;--bd:#E6E0F0;--bn:#F1ECF8;--dg:#C0506A;--pb:#BBCBF3;--pt:#2B3A67;--wn:#854F0B;--wb:#FAEEDA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#222221;--tx:#ecebe7;--tx2:#a3a29c;--bd:#3a3a38;--bn:#2c2c2a;--dg:#f09595;--wn:#FAC775;--wb:#412402}}
-:root[data-theme="dark"]{--bg:#161615;--card:#222221;--tx:#ecebe7;--tx2:#a3a29c;--bd:#3a3a38;--bn:#2c2c2a;--dg:#f09595;--wn:#FAC775;--wb:#412402}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif;padding:10px}
-input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;height:38px;padding:0 10px;min-width:0}
-button{cursor:pointer;padding:0 12px}
-button:active{transform:scale(.98)}
-.pri{background:var(--pb);color:var(--pt);border-color:transparent;font-weight:500}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;max-width:560px;margin:0 auto}
-.lb{margin:0 0 3px;font-size:12px;color:var(--tx2)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.row{display:grid;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
-.sm{height:30px;padding:0;font-size:14px}
-.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
-.mt{background:var(--bn);border-radius:8px;padding:8px 10px}
-.mt b{display:block;font-size:17px;font-weight:500}
-</style>
-</head>
-<body>
-<div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-    <b style="font-size:17px;font-weight:500">ใบรายงานประจำวัน</b>
-    <span style="display:flex;align-items:center;gap:6px">
-      <span id="back" style="display:none;background:var(--wb);color:var(--wn);font-size:12px;padding:3px 8px;border-radius:8px">ย้อนหลัง</span>
-      <button id="mgBtn" style="height:32px;font-size:13px">จัดการรายชื่อ</button>
-    </span>
-  </div>
-  <div class="g2" style="margin-bottom:8px"><button id="qG" class="pri" style="height:40px">+ เพิ่มกลุ่ม</button><button id="qE" class="pri" style="height:40px">+ เพิ่มพนักงาน</button></div>
-  <div id="qf" style="display:none;background:var(--bn);border-radius:10px;padding:10px;margin-bottom:8px">
-    <div id="qGf" style="display:none;grid-template-columns:minmax(0,1fr) auto;gap:6px"><input type="text" id="ngn" placeholder="ชื่อกลุ่ม เช่น ขับรถ"><button id="addG" class="pri">เพิ่มกลุ่ม</button></div>
-    <div id="qEf" style="display:none;grid-template-columns:minmax(0,1fr) 84px auto;gap:6px"><input type="text" id="nn" placeholder="ชื่อ-นามสกุล"><select id="ng"></select><button id="addE" class="pri">เพิ่ม</button></div>
-    <p id="qm" style="margin:6px 0 0;font-size:12px;color:var(--tx2)"></p>
-  </div>
-  <button id="hpBtn" style="width:100%;height:36px;margin-bottom:8px;font-size:14px">วิธีใช้งาน และวิธีติดตั้งบนมือถือ</button>
-  <div id="help" style="display:none;background:var(--bn);border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px">
-    <b style="font-weight:500">ติดตั้งบนหน้าจอมือถือ</b>
-    <p id="inst" style="margin:4px 0 10px"></p>
-    <button id="inBtn" class="pri" style="display:none;width:100%;margin:0 0 10px">ติดตั้งแอป</button>
-    <b style="font-weight:500">วิธีใช้ทุกวัน</b>
-    <ol style="margin:4px 0 10px;padding-left:20px">
-      <li>เลือกวันที่ทำงาน (ลงย้อนหลังได้)</li>
-      <li>พิมพ์ชื่อโครงการ</li>
-      <li>กดแท็บกลุ่มของตัวเอง</li>
-      <li>แตะช่องสี่เหลี่ยมหน้าชื่อคนที่มาทำงาน ให้ขึ้นเครื่องหมายถูก</li>
-      <li>กด + เพื่อใส่ชั่วโมงโอที (ครั้งละครึ่งชั่วโมง) พิมพ์หมายเหตุได้ในช่องท้ายบรรทัด</li>
-      <li>กด &quot;ส่งภาพ&quot; เพื่อส่งเข้าไลน์ได้ทันที หรือ &quot;บันทึกภาพ A4&quot; เพื่อเก็บไว้ในเครื่อง</li>
-    </ol>
-    <b style="font-weight:500">ควรรู้</b>
-    <p style="margin:4px 0 8px">ข้อมูลบันทึกอัตโนมัติ ไม่ต้องกดเซฟ แต่เก็บไว้ในมือถือเครื่องนี้เท่านั้น ถ้าจะเพิ่ม-ลบคนหรือย้ายกลุ่ม ให้กด &quot;จัดการรายชื่อ&quot; ด้านบน</p>
-    <button id="hpClose" style="width:100%">ปิดคำอธิบาย</button>
-  </div>
-  <div class="g2" style="margin-bottom:10px">
-    <div><p class="lb">วันที่</p><input type="date" id="dt" style="width:100%"></div>
-    <div><p class="lb">โครงการ (พิมพ์เอง)</p><input type="text" id="pj" list="pjl" placeholder="ชื่อโครงการ" style="width:100%"><datalist id="pjl"></datalist></div>
-  </div>
-
-  <div id="mgPanel" style="display:none;background:var(--bn);border-radius:8px;padding:10px;margin-bottom:10px">
-    <p class="lb" style="font-weight:500;color:var(--tx)">สีของกลุ่มที่เลือก</p>
-    <div id="sw" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-    <p id="mm" style="margin:8px 0 0;font-size:12px;color:var(--tx2)">ย้ายกลุ่มได้ที่ช่องข้างชื่อ (มีผลเฉพาะวันและโครงการนี้) กดถังขยะเพื่อลบพนักงาน กด x บนแท็บเพื่อลบกลุ่ม (พนักงานในกลุ่มจะไม่ถูกลบ แต่ย้ายไปกลุ่มอื่น)</p>
-  </div>
-
-  <div id="tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
-  <div id="hdr" class="row" style="border:0;padding:0 0 4px;font-size:12px;color:var(--tx2)"></div>
-  <div id="rows" style="border-top:1px solid var(--bd)"></div>
-
-  <div class="g2" style="margin:10px 0">
-    <div class="mt"><span class="lb">กลุ่มนี้ ลงชื่อ</span><b id="s1"></b></div>
-    <div class="mt"><span class="lb">โอทีกลุ่มนี้</span><b id="s2"></b></div>
-  </div>
-  <div class="g2"><button id="shr" class="pri" style="height:46px">ส่งภาพ (ไลน์ ฯลฯ)</button><button id="img" style="height:46px"></button></div>
-  <p id="msg" style="margin:6px 0 0;font-size:12px;color:var(--tx2)">ข้อมูลบันทึกอัตโนมัติในเครื่องนี้ ภาพที่ได้มีเฉพาะกลุ่มที่เลือกและคนที่ติ๊กลงชื่อ</p>
-</div>
+:root{--b:#1f3a5f;--bg:#f4f6fa;--c:#fff;--t:#1b2430;--m:#667;--ln:#dde3ec}
+@media(prefers-color-scheme:dark){:root{--b:#5b8fd6;--bg:#10151c;--c:#1b232e;--t:#e8edf4;--m:#9aa7b8;--ln:#2d3846}}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+main{max-width:900px;margin:auto;padding:12px 12px 80px}
+nav{position:sticky;top:0;background:var(--b);display:flex;gap:4px;padding:8px;z-index:5}
+nav button{flex:1;background:#fff2;color:#fff;border:0;padding:10px 4px;border-radius:8px;font-size:15px}
+nav button.on{background:#fff;color:#1f3a5f;font-weight:700}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--ln);border-radius:8px;background:var(--c);color:var(--t);font:inherit}
+button.btn{background:var(--b);color:#fff;border:0;padding:10px 14px;border-radius:8px;font:inherit;cursor:pointer}
+button.btn.s{background:var(--ln);color:var(--t)}button.btn.r{background:#c0392b}
+.card{display:flex;gap:10px;background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:10px;margin:8px 0}
+.card img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}.info{flex:1;min-width:0}
+.m{color:var(--m);font-size:14px}.code{font-weight:700;color:var(--b)}
+.st{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st button{padding:6px 8px;border:1px solid var(--ln);background:var(--c);color:var(--t);border-radius:16px;font-size:14px}
+.st button.on{background:var(--b);color:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tile{flex:1;min-width:90px;background:var(--c);border:1px solid var(--ln);border-radius:8px;padding:8px;text-align:center}.tile b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--ln);padding:5px;text-align:left;vertical-align:top}td img{width:56px;height:56px;object-fit:cover}
+.grp td{background:var(--ln);font-weight:700}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:9}
+@media print{nav,.noprint{display:none!important}body{background:#fff;color:#000}}
+</style></head><body>
+<div id="app"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var PAL=[{c:'#A9C8F5',l:'#EAF2FD',d:'#2B4C7E'},{c:'#A8DFC9',l:'#E8F7F1',d:'#1F5B47'},{c:'#C9BDF0',l:'#F1EEFB',d:'#4A3F85'},{c:'#F7C6AE',l:'#FDF0E9',d:'#7A3E22'},{c:'#F6E1A0',l:'#FCF7E2',d:'#6B5413'},{c:'#F4BFD2',l:'#FCEDF3',d:'#7A2E4F'}];
-var KEY='att_v1',S,cur=0,mg=false,DL=null;
-var TH=['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-function $(i){return document.getElementById(i)}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function seed(){return{nid:20,groups:[{id:1,n:'ช่าง',p:0},{id:2,n:'แม่บ้าน',p:1},{id:3,n:'รปภ.',p:2}],emps:[{id:1,n:'สมชาย ใจดี',g:1},{id:2,n:'วิชัย แสงทอง',g:1},{id:3,n:'มาลี สุขใจ',g:2},{id:4,n:'บุญเรือง ทองคำ',g:3}],days:{},projects:[],lastPj:''}}
-function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.groups)S=seed()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-var qf='';
-function say(t){$('msg').textContent=t;$('qm').textContent=t}
-function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function dk(){return $('dt').value+'|'+$('pj').value.trim()}
-function R(id){var d=S.days[dk()];return(d&&d[id])||{s:0,o:0,t:'',g:0}}
-function W(id){var k=dk();S.days[k]=S.days[k]||{};return S.days[k][id]=S.days[k][id]||{s:0,o:0,t:'',g:0}}
-function G(e){var o=R(e.id).g;return(o&&grp(o))?o:e.g}
-function grp(id){return S.groups.filter(function(g){return g.id===id})[0]}
-function opts(sel){return S.groups.map(function(g){return'<option value="'+g.id+'"'+(g.id===sel?' selected':'')+'>'+esc(g.n)+'</option>'}).join('')}
-function fd(v){if(!v)return'-';var p=v.split('-');return(+p[2])+' '+TH[+p[1]]+' '+(+p[0]+543)}
-function members(g){return S.emps.filter(function(e){return G(e)===g.id})}
-function render(){
-  if(cur>=S.groups.length)cur=0;
-  var g=S.groups[cur],P=PAL[g.p%PAL.length];
-  $('tabs').innerHTML=S.groups.map(function(x,i){
-    var on=i===cur,c=PAL[x.p%PAL.length].c;
-    return'<span style="display:inline-flex;align-items:center;gap:2px"><button data-tab="'+i+'" style="height:34px;font-size:14px;'+(on?'background:'+c+';color:'+PAL[x.p%PAL.length].d+';border-color:transparent':'border-left:4px solid '+c)+'">'+esc(x.n)+' ('+members(x).length+')</button>'+(mg?'<button data-dg="'+i+'" aria-label="ลบกลุ่ม" style="height:34px;width:30px;padding:0">x</button>':'')+'</span>';
-  }).join('');
-  $('ng').innerHTML=opts(g.id);
-  $('qf').style.display=qf?'block':'none';$('qGf').style.display=qf==='g'?'grid':'none';$('qEf').style.display=qf==='e'?'grid':'none';
-  $('qG').style.opacity=qf==='g'?'.6':'1';$('qE').style.opacity=qf==='e'?'.6':'1';
-  $('mgPanel').style.display=mg?'block':'none';
-  $('mgBtn').textContent=mg?'เสร็จสิ้น':'จัดการรายชื่อ';
-  $('sw').innerHTML=PAL.map(function(p,i){return'<button data-sw="'+i+'" aria-label="สี" style="width:34px;height:34px;padding:0;border-radius:50%;background:'+p.c+';border:'+(i===g.p%PAL.length?'3px solid var(--tx)':'1px solid var(--bd)')+'"></button>'}).join('');
-  $('pjl').innerHTML=S.projects.map(function(p){return'<option value="'+esc(p)+'">'}).join('');
-  var cols=mg?'34px minmax(0,1fr) 100px':'30px minmax(0,1.1fr) 84px minmax(0,1fr)';
-  $('hdr').style.gridTemplateColumns=cols;
-  $('hdr').innerHTML=mg?'<span></span><span>ชื่อ</span><span>ย้ายกลุ่ม</span>':'<span></span><span>ชื่อ</span><span style="text-align:center">โอที (ชม.)</span><span>หมายเหตุ</span>';
-  var h='',n=0,sg=0,ot=0;
-  S.emps.forEach(function(e){
-    if(G(e)!==g.id)return;n++;
-    var r=R(e.id);if(r.s)sg++;ot+=r.o;
-    if(mg){
-      h+='<div class="row" style="grid-template-columns:'+cols+'"><button data-de="'+e.id+'" aria-label="ลบ" class="sm" style="color:var(--dg)">ลบ</button><span class="nm">'+esc(e.n)+'</span><select data-mv="'+e.id+'" class="sm" style="padding:0 4px;font-size:13px">'+opts(G(e))+'</select></div>';
-    }else{
-      h+='<div class="row" style="grid-template-columns:'+cols+'"><button data-sg="'+e.id+'" aria-label="ลงชื่อ" class="sm" style="width:30px;'+(r.s?'background:'+P.c+';color:'+P.d+';border-color:transparent':'')+'">'+(r.s?'✓':'')+'</button><span class="nm">'+esc(e.n)+'</span><span style="display:flex;align-items:center"><button data-ot="'+e.id+'" data-d="-0.5" class="sm" style="width:28px" aria-label="ลดโอที">-</button><span style="min-width:28px;text-align:center;font-weight:500">'+r.o+'</span><button data-ot="'+e.id+'" data-d="0.5" class="sm" style="width:28px" aria-label="เพิ่มโอที">+</button></span><input type="text" data-nt="'+e.id+'" value="'+esc(r.t)+'" placeholder="หมายเหตุ" aria-label="หมายเหตุ" class="sm" style="padding:0 6px;font-size:13px;width:100%"></div>';
-    }
-  });
-  if(!n)h='<p style="margin:14px 0;text-align:center;font-size:13px;color:var(--tx2)">ยังไม่มีพนักงานในกลุ่มนี้</p>';
-  $('rows').innerHTML=h;
-  $('s1').textContent=sg+' / '+n+' คน';
-  $('s2').textContent=(Math.round(ot*2)/2)+' ชม.';
-  $('back').style.display=$('dt').value!==today()?'inline-block':'none';
-  $('img').textContent='บันทึกภาพ กลุ่ม'+g.n;
-}
-document.addEventListener('click',function(ev){
-  var b=ev.target.closest('button');if(!b)return;
-  var d=b.dataset,g=S.groups[cur];
-  if(b.id==='mgBtn')mg=!mg;
-  else if(b.id==='qG'){qf=qf==='g'?'':'g';$('qm').textContent=''}
-  else if(b.id==='qE'){qf=qf==='e'?'':'e';$('qm').textContent=''}
-  else if(b.id==='img'){saveImg('save');return}
-  else if(b.id==='shr'){saveImg('share');return}
-  else if(b.id==='addE'){
-    var v=$('nn').value.trim();if(!v){say('พิมพ์ชื่อพนักงานก่อน');return}
-    S.emps.push({id:S.nid++,n:v,g:+$('ng').value});$('nn').value='';say('เพิ่มแล้ว')
-  }else if(b.id==='addG'){
-    var gv=$('ngn').value.trim();if(!gv){say('พิมพ์ชื่อกลุ่มก่อน');return}
-    S.groups.push({id:S.nid++,n:gv,p:S.groups.length%PAL.length});$('ngn').value='';cur=S.groups.length-1;say('เพิ่มกลุ่มแล้ว')
-  }else if(d.dg!==undefined){
-    var x=S.groups[+d.dg];
-    if(S.groups.length<2){say('ต้องมีอย่างน้อย 1 กลุ่ม');return}
-    var mem=S.emps.filter(function(e){return e.g===x.id}),dest=S.groups[+d.dg===0?1:0];
-    var q=mem.length?'ลบกลุ่ม'+x.n+'?\nพนักงาน '+mem.length+' คนจะไม่ถูกลบ แต่จะย้ายไปอยู่กลุ่ม'+dest.n+' (ย้ายต่อได้ภายหลัง)':'ลบกลุ่ม'+x.n+'?';
-    if(!confirm(q))return;
-    mem.forEach(function(e){e.g=dest.id});
-    S.groups.splice(+d.dg,1);cur=S.groups.indexOf(dest);
-    say(mem.length?'ลบกลุ่มแล้ว ย้ายพนักงาน '+mem.length+' คนมาที่กลุ่ม'+dest.n:'ลบกลุ่มแล้ว')
-  }else if(d.de!==undefined){S.emps=S.emps.filter(function(e){return e.id!==+d.de});say('ลบพนักงานแล้ว ข้อมูลรายงานเก่ายังเก็บไว้')}
-  else if(d.sw!==undefined)g.p=+d.sw;
-  else if(d.tab!==undefined)cur=+d.tab;
-  else if(d.sg!==undefined){var r=W(+d.sg);r.s=r.s?0:1;if(!r.s)r.o=0}
-  else if(d.ot!==undefined){var q=W(+d.ot);q.o=Math.max(0,Math.round((q.o+(+d.d))*2)/2);if(q.o>0)q.s=1}
-  else return;
-  save();render();
-});
-document.addEventListener('input',function(ev){var t=ev.target;if(t.dataset&&t.dataset.nt!==undefined){W(+t.dataset.nt).t=t.value;save()}});
-document.addEventListener('change',function(ev){
-  var t=ev.target;
-  if(t.dataset&&t.dataset.mv!==undefined){W(+t.dataset.mv).g=+t.value;save();say('ย้ายกลุ่มแล้ว (เฉพาะวันและโครงการนี้)');render()}
-  else if(t.id==='dt'){render()}
-  else if(t.id==='pj'){var v=t.value.trim();if(v&&S.projects.indexOf(v)<0)S.projects.push(v);S.lastPj=v;save();render()}
-});
-function fit(c,t,w){if(c.measureText(t).width<=w)return t;while(t.length&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
-function drawPage(rows,off,pi,np,g,P,total,cnt){
-  var cv=document.createElement('canvas');cv.width=1240;cv.height=1754;var c=cv.getContext('2d');
-  var F='"Noto Sans Thai","Sarabun",system-ui,sans-serif';
-  c.fillStyle='#fff';c.fillRect(0,0,1240,1754);
-  c.fillStyle=P.c;c.fillRect(0,0,1240,170);
-  c.fillStyle=P.d;c.textBaseline='alphabetic';c.textAlign='left';
-  c.font='500 56px '+F;c.fillText('ใบรายงานประจำวัน',70,88);
-  c.font='34px '+F;c.fillText('กลุ่ม'+g.n,70,138);
-  c.fillStyle='#1f1f1d';c.font='32px '+F;
-  c.fillText('วันที่ '+fd($('dt').value),70,235);
-  c.textAlign='right';c.fillText(fit(c,'โครงการ: '+($('pj').value.trim()||'-'),640),1170,235);
-  c.textAlign='left';
-  c.fillStyle=P.l;c.fillRect(70,270,1100,60);
-  c.fillStyle=P.d;c.font='500 30px '+F;
-  c.textAlign='center';c.fillText('#',100,311);c.fillText('โอที (ชม.)',660,311);
-  c.textAlign='left';c.fillText('ชื่อ',150,311);c.fillText('หมายเหตุ',780,311);
-  var y=330;
-  rows.forEach(function(e,i){
-    var r=R(e.id);
-    if(i%2){c.fillStyle='#fafafa';c.fillRect(70,y,1100,64)}
-    c.fillStyle='#dddddd';c.fillRect(70,y+63,1100,1);
-    c.font='30px '+F;c.fillStyle='#777';c.textAlign='center';c.fillText(String(off+i+1),100,y+43);
-    c.fillStyle='#1f1f1d';c.textAlign='left';c.fillText(fit(c,e.n,400),150,y+43);
-    c.font='500 30px '+F;c.fillStyle=r.o?P.d:'#999';c.textAlign='center';c.fillText(r.o?String(r.o):'-',660,y+43);
-    c.font='28px '+F;c.fillStyle='#555';c.textAlign='left';c.fillText(fit(c,r.t||'',370),780,y+43);
-    y+=64;
-  });
-  if(pi===np-1){
-    y+=26;c.fillStyle=P.l;c.fillRect(70,y,1100,70);
-    c.fillStyle=P.d;c.font='500 32px '+F;c.textAlign='left';c.fillText('ผู้ปฏิบัติงาน '+cnt+' คน',95,y+46);
-    c.textAlign='right';c.fillText('โอทีรวม '+(Math.round(total*2)/2)+' ชม.',1145,y+46);
-    c.fillStyle='#555';c.fillRect(220,1590,320,2);c.fillRect(700,1590,320,2);
-    c.fillStyle='#1f1f1d';c.font='28px '+F;c.textAlign='center';c.fillText('ผู้รายงาน',380,1632);c.fillText('ผู้ตรวจสอบ',860,1632);
-  }
-  if(np>1){c.fillStyle='#888';c.font='24px '+F;c.textAlign='center';c.fillText('หน้า '+(pi+1)+'/'+np,620,1715)}
-  return new Promise(function(res){cv.toBlob(res,'image/png')});
-}
-async function saveImg(mode){
-  var g=S.groups[cur],P=PAL[g.p%PAL.length];
-  var list=S.emps.filter(function(e){return G(e)===g.id&&R(e.id).s});
-  if(!list.length){say('ยังไม่มีผู้ลงชื่อในกลุ่มนี้');return}
-  var total=list.reduce(function(a,e){return a+R(e.id).o},0),per=16,np=Math.ceil(list.length/per),files=[];
-  try{
-    say('กำลังสร้างภาพ...');
-    for(var i=0;i<np;i++){
-      var blob=await drawPage(list.slice(i*per,(i+1)*per),i*per,i,np,g,P,total,list.length);
-      var nm=g.n.replace(/[\s\\\/'"]/g,'')+'_'+$('dt').value+(np>1?'_หน้า'+(i+1):'')+'.png';
-      files.push(new File([blob],nm,{type:'image/png'}));
-    }
-    if(mode==='share'&&navigator.canShare&&navigator.canShare({files:files})){
-      await navigator.share({files:files,title:g.n+' '+fd($('dt').value)});say('ส่งแล้ว');return;
-    }
-    files.forEach(function(f,i){setTimeout(function(){
-      var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;
-      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);
-    },i*600)});
-    say(mode==='share'?'เครื่องนี้ส่งภาพตรงไม่ได้ จึงบันทึกเป็นไฟล์แทน':'บันทึกภาพแล้ว');
-  }catch(e){say(e&&e.name==='AbortError'?'ยกเลิกการส่ง':'ทำภาพไม่สำเร็จ ลองใหม่อีกครั้ง')}
-}
-(function(){
-  var ua=navigator.userAgent,t;
-  if(/iPhone|iPad|iPod/.test(ua))t='ใช้ Safari กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ เลือก &quot;เพิ่มไปยังหน้าจอโฮม&quot; แล้วกด &quot;เพิ่ม&quot;';
-  else if(/Android/.test(ua))t='ใช้ Chrome กดจุดสามจุดมุมขวาบน เลือก &quot;เพิ่มไปยังหน้าจอหลัก&quot; หรือ &quot;ติดตั้งแอป&quot; แล้วกดเพิ่ม';
-  else t='iPhone: ใช้ Safari กดปุ่มแชร์ แล้วเลือก &quot;เพิ่มไปยังหน้าจอโฮม&quot; / Android: ใช้ Chrome กดจุดสามจุด แล้วเลือก &quot;เพิ่มไปยังหน้าจอหลัก&quot;';
-  $('inst').innerHTML=t;
-  function tog(v){$('help').style.display=v?'block':'none';$('hpBtn').textContent=v?'ซ่อนคำอธิบาย':'วิธีใช้งาน และวิธีติดตั้งบนมือถือ'}
-  $('hpBtn').addEventListener('click',function(){tog($('help').style.display==='none')});
-  $('hpClose').addEventListener('click',function(){tog(false)});
-  try{if(!localStorage.getItem('att_help')){localStorage.setItem('att_help','1');tog(true)}}catch(e){}
-})();
-load();
-$('dt').value=today();
-$('pj').value=S.lastPj||'';
-render();
-var IP=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;$('inBtn').style.display='block'});
-$('inBtn').addEventListener('click',function(){if(IP){IP.prompt();IP=null;$('inBtn').style.display='none'}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
-</script>
-</body>
-</html>
+// ====== แก้ 2 บรรทัดนี้ (Supabase > Project Settings > API) ======
+const SUPABASE_URL='https://lhvpegqdneqqebyndkao.supabase.co';
+const SUPABASE_KEY='sb_publishable_deWc0AYop1d3YK3rreMzHQ_dIPkDKxo';
+const COMPANY='บริษัท ดับเบิ้ล พี เพาเวอร์เอ็นจิเนียริ่ง จำกัด';
+// ================================================================
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toLocaleDateString('sv');
+const dmy=d=>{const[y,m,x]=d.split('-');return`${x}/${m}/${+y+543}`};
+const ST={ok:['✅','เช็คแล้ว'],inuse:['🔵','นำออกไปใช้งาน'],borrowed:['🟡','ถูกยืม/อยู่กับคน'],damaged:['🟠','ชำรุด'],missing:['🔴','ไม่พบ'],mismatch:['🔴','จำนวนไม่ตรง']};
+const MAN=['ok','inuse','borrowed','damaged','missing'],GOOD=['ok','inuse'],NOCAT='ไม่ระบุหมวด';
+let tools=[],checks={},view='list',day=today(),q='',cat='',editId=null;
+const photoUrl=p=>sb.storage.from('photos').getPublicUrl(p).data.publicUrl;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+const ham=(a,b)=>[...(BigInt('0x'+a)^BigInt('0x'+b)).toString(2)].filter(x=>x=='1').length;
 
+async function prep(file){ // ย่อรูป + sha256 + perceptual hash (dHash 64 บิต)
+  const bm=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const s=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const g=document.createElement('canvas');g.width=9;g.height=8;const x=g.getContext('2d');x.drawImage(c,0,0,9,8);
+  const p=x.getImageData(0,0,9,8).data,L=i=>.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+  let b='';for(let r=0;r<8;r++)for(let k=0;k<8;k++)b+=L(r*9+k)>L(r*9+k+1)?1:0;
+  return{blob,sha,ph:BigInt('0b'+b).toString(16).padStart(16,'0')};
+}
+
+async function load(){
+  const[t,c]=await Promise.all([sb.from('tools').select('*').order('code'),sb.from('checks').select('*').eq('check_date',day)]);
+  if(t.error||c.error)return toast((t.error||c.error).message);
+  tools=t.data;checks=Object.fromEntries(c.data.map(x=>[x.tool_id,x]));render();
+}
+const nextCode=()=>'T-'+String(Math.max(0,...tools.map(t=>(/^T-(\d+)$/i.exec(t.code)||[0,0])[1]*1))+1).padStart(3,'0');
+const shown=()=>tools.filter(t=>(!cat||(t.category||NOCAT)==cat)&&(t.code+t.name+t.location+t.serial).toLowerCase().includes(q.toLowerCase()));
+const cats=()=>[...new Set(tools.map(t=>t.category||NOCAT))].sort();
+const catSel=()=>`<select onchange="cat=this.value;render()"><option value="">ทุกหมวด</option>${cats().map(c=>`<option ${c==cat?'selected':''}>${esc(c)}</option>`)}</select>`;
+
+function render(){
+  const tabs=[['list','📋 รายการ'],['check','✅ ตรวจ'],['report','🖨️ รายงาน'],['form','➕ เพิ่ม']];
+  const nav=`<nav>${tabs.map(([k,l])=>`<button class="${view==k?'on':''}" onclick="go('${k}')">${l}</button>`)}</nav>`;
+  $('app').innerHTML=nav+'<main>'+({list:vList,check:vCheck,report:vReport,form:vForm}[view])()+'</main>';
+}
+function go(v){if(v=='form'&&view!='form')editId=null;view=v;render()}
+
+function vList(){
+  return`<div style="display:flex;gap:8px"><input placeholder="🔍 ค้นหา รหัส/ชื่อ/ที่เก็บ" value="${esc(q)}" oninput="q=this.value;clearTimeout(window.T);window.T=setTimeout(render,300)">${catSel()}</div>
+  <div class="m">${shown().length} / ${tools.length} รายการ · <a href="#" onclick="sb.auth.signOut();return false">ออกจากระบบ</a></div>`+
+  shown().map(t=>`<div class="card"><img src="${photoUrl(t.photo)}" loading="lazy"><div class="info"><span class="code">${esc(t.code)}</span> ${esc(t.name)}
+  <div class="m">${esc(t.category||NOCAT)}${t.qty>1?` · ${t.qty} ${esc(t.unit)}`:''}${t.location?' · '+esc(t.location):''}${t.serial?' · SN '+esc(t.serial):''}</div>
+  ${t.note?`<div class="m">${esc(t.note)}</div>`:''}
+  <div class="st"><button onclick="edit(${t.id})">✏️ แก้ไข</button><button onclick="del(${t.id})">🗑️ ลบ</button></div></div></div>`).join('');
+}
+
+function vCheck(){
+  const l=shown(),done=tools.filter(t=>checks[t.id]).length;
+  return`<div style="display:flex;gap:8px"><input type="date" value="${day}" onchange="day=this.value||today();load()">${catSel()}</div>
+  <div class="m">ตรวจแล้ว ${done}/${tools.length}</div>`+l.map(t=>{const k=checks[t.id];
+  return`<div class="card"><img src="${photoUrl(t.photo)}" loading="lazy"><div class="info"><span class="code">${esc(t.code)}</span> ${esc(t.name)}${t.qty>1?` <span class="m">(${t.qty} ${esc(t.unit)})</span>`:''}
+  <div class="m">${esc(t.location)}</div>${k?`<div class="m">${ST[k.status][0]} ${ST[k.status][1]}${k.holder?' · '+esc(k.holder):''}${k.project?' · '+esc(k.project):''}${k.qty_found!=null?` · นับได้ ${k.qty_found}/${t.qty}`:''}</div>`:''}
+  <div class="st">${MAN.map(s=>`<button class="${k&&k.status==s?'on':''}" onclick="setSt(${t.id},'${s}')">${ST[s][0]} ${ST[s][1]}</button>`).join('')}</div></div></div>`}).join('');
+}
+
+async function setSt(id,st){
+  const t=tools.find(x=>x.id==id),o=checks[id]||{};let holder='',project='',found=null,bad=null,n;
+  if(st=='borrowed'){holder=prompt('อยู่กับใคร?',o.holder||'');if(!holder)return}
+  if(st=='inuse'){project=prompt('โครงการ (ไม่ใส่ก็ได้)',o.project||'');if(project===null)return}
+  if(t.qty>1&&GOOD.includes(st)){
+    n=prompt(`นับได้กี่ ${t.unit} (ทะเบียน ${t.qty})`,o.qty_found??t.qty);if(n===null||isNaN(+n))return;found=+n;
+    n=prompt(`ชำรุดกี่ ${t.unit}`,o.qty_bad||0);if(n===null||isNaN(+n))return;bad=+n;
+    if(found!=t.qty)st='mismatch';else if(bad)st='damaged';}
+  const r=await sb.from('checks').upsert({tool_id:id,check_date:day,status:st,holder,project,note:'',qty_found:found,qty_bad:bad,checked_at:new Date().toISOString()},{onConflict:'tool_id,check_date'});
+  if(r.error)return toast(r.error.message);load();
+}
+
+function vReport(){
+  const l=shown(),cnt=k=>l.filter(t=>checks[t.id]?.status==k).length,un=l.filter(t=>!checks[t.id]).length;
+  const g={};l.forEach(t=>(g[t.category||NOCAT]??=[]).push(t));let i=0;
+  return`<div class="noprint" style="display:flex;gap:8px"><input type="date" value="${day}" onchange="day=this.value||today();load()">${catSel()}<button class="btn" onclick="window.print()">🖨️ พิมพ์</button></div>
+  <h2 style="margin:8px 0">${esc(COMPANY)} · ใบตรวจเครื่องมือ</h2><div class="m">ประจำวันที่ ${dmy(day)} · พิมพ์เมื่อ ${new Date().toLocaleString('th-TH')}</div>
+  <div class="tiles"><div class="tile"><b>${l.length}</b>ทั้งหมด</div>${Object.keys(ST).map(k=>`<div class="tile"><b>${cnt(k)}</b>${ST[k][1]}</div>`).join('')}<div class="tile"><b>${un}</b>ยังไม่ตรวจ</div></div>
+  <table><tr><th>#</th><th>รูป</th><th>รหัส</th><th>ชื่อ</th><th>ที่เก็บ</th><th>อยู่กับใคร/โครงการ</th><th>ผลตรวจ</th><th>เวลา</th></tr>`+
+  Object.keys(g).sort().map(n=>`<tr class="grp"><td colspan="8">หมวด: ${esc(n)} · ${g[n].length} รายการ</td></tr>`+g[n].map(t=>{const k=checks[t.id];i++;
+  return`<tr><td>${i}</td><td><img src="${photoUrl(t.photo)}"></td><td>${esc(t.code)}</td><td>${esc(t.name)}${t.qty>1?`<br>${t.qty} ${esc(t.unit)}`:''}</td><td>${esc(t.location)}</td>
+  <td>${k?esc(k.holder)+(k.project?'<br>โครงการ: '+esc(k.project):''):''}</td><td>${k?ST[k.status][0]+' '+ST[k.status][1]+(k.qty_found!=null?`<br>นับได้ ${k.qty_found}/${t.qty}${k.qty_bad?' ชำรุด '+k.qty_bad:''}`:''):'ยังไม่ตรวจ'}</td>
+  <td>${k?new Date(k.checked_at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):''}</td></tr>`}).join('')).join('')+'</table>';
+}
+
+function vForm(){
+  const t=tools.find(x=>x.id==editId)||{},v=k=>esc(t[k]??'');
+  return`<h3>${editId?'แก้ไข '+esc(t.code):'เพิ่มเครื่องมือ'}</h3>
+  <label>รูป ${editId?'(ไม่เลือก = ใช้รูปเดิม)':'(จำเป็น)'}</label><input id="fp" type="file" accept="image/*" capture="environment">
+  <label>รหัส</label><input id="fc" value="${editId?v('code'):nextCode()}" maxlength="30">
+  <label>ชื่อ / รุ่น</label><input id="fn" value="${v('name')}"><label>Serial (ถ้ามี)</label><input id="fs" value="${v('serial')}">
+  <label>หมวดหมู่</label><input id="fg" list="cl" value="${v('category')}"><datalist id="cl">${cats().map(c=>`<option>${esc(c)}`).join('')}</datalist>
+  <label>ที่เก็บ</label><input id="fl" value="${v('location')}">
+  <div style="display:flex;gap:8px"><div style="flex:1"><label>จำนวน</label><input id="fq" type="number" min="1" value="${t.qty||1}"></div><div style="flex:1"><label>หน่วย</label><input id="fu" value="${esc(t.unit||'ชิ้น')}"></div></div>
+  <label>หมายเหตุ</label><textarea id="fo">${v('note')}</textarea>
+  <button class="btn" id="sv" onclick="save()">💾 บันทึก</button> <button class="btn s" onclick="go('list')">ยกเลิก</button>`;
+}
+function edit(id){editId=id;view='form';render();scrollTo(0,0)}
+
+async function save(){
+  const f=k=>$(k).value.trim(),id=editId,old=tools.find(x=>x.id==id);
+  const d={code:f('fc'),name:f('fn'),serial:f('fs'),location:f('fl'),category:f('fg'),qty:+f('fq')||1,unit:f('fu')||'ชิ้น',note:f('fo'),updated_at:new Date().toISOString()};
+  d.serial_norm=d.serial.toLowerCase().replace(/[^a-z0-9ก-๙]/g,'');
+  if(!/^[A-Za-z0-9_-]{1,30}$/.test(d.code))return alert('รหัสใช้ได้เฉพาะ A-Z 0-9 _ - (ไม่เกิน 30 ตัว)');
+  if(!d.name)return alert('กรุณากรอกชื่อ');
+  const file=$('fp').files[0];if(!id&&!file)return alert('กรุณาถ่าย/เลือกรูป');
+  $('sv').disabled=true;let up=null;
+  try{
+    let P;if(file)P=await prep(file);
+    const er=[],sim=[];
+    tools.filter(t=>t.id!==id).forEach(t=>{
+      if(t.code.toLowerCase()==d.code.toLowerCase())er.push(`รหัส ${d.code} ซ้ำกับ “${t.name}”`);
+      if(d.serial_norm&&t.serial_norm==d.serial_norm)er.push(`Serial ซ้ำกับ ${t.code} “${t.name}”`);
+      if(P){if(t.sha256==P.sha)er.push(`รูปซ้ำกับ ${t.code} “${t.name}” (รูปเดียวกัน)`);else if(ham(t.phash,P.ph)<=6)sim.push(t)}});
+    if(er.length)return alert(er.join('\n'));
+    if(sim.length&&!confirm('รูปคล้ายกับ: '+sim.map(t=>t.code+' '+t.name).join(', ')+'\nยืนยันว่าเป็นคนละชิ้น?'))return;
+    if(P){up=crypto.randomUUID()+'.jpg';const u=await sb.storage.from('photos').upload(up,P.blob,{contentType:'image/jpeg'});if(u.error)throw u.error;
+      Object.assign(d,{photo:up,sha256:P.sha,phash:P.ph})}
+    const r=id?await sb.from('tools').update(d).eq('id',id):await sb.from('tools').insert(d);
+    if(r.error){if(up)await sb.storage.from('photos').remove([up]);throw r.error}
+    if(id&&up)await sb.storage.from('photos').remove([old.photo]);
+    toast('บันทึกแล้ว');editId=null;view='list';await load();
+  }catch(e){toast(e.code=='23505'?'ข้อมูลซ้ำ (รหัส/Serial/รูป มีอยู่แล้ว)':e.message)}
+  finally{const b=$('sv');if(b)b.disabled=false}
+}
+async function del(id){
+  const t=tools.find(x=>x.id==id);
+  if(!confirm(`ลบ ${t.code} “${t.name}” ?\nประวัติการตรวจของชิ้นนี้จะถูกลบด้วย`))return;
+  const r=await sb.from('tools').delete().eq('id',id);if(r.error)return toast(r.error.message);
+  await sb.storage.from('photos').remove([t.photo]);load();
+}
+
+function loginView(){
+  $('app').innerHTML=`<main style="max-width:360px;margin-top:10vh"><h2>🔧 ทะเบียนเครื่องมือ</h2><label>อีเมล</label><input id="em" type="email" autocomplete="username">
+  <label>รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"><button class="btn" onclick="login()">เข้าสู่ระบบ</button></main>`;
+}
+async function login(){const r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error)toast('อีเมลหรือรหัสผ่านไม่ถูกต้อง')}
+sb.auth.onAuthStateChange((_e,s)=>{s?load():loginView()});
+sb.auth.getSession().then(({data})=>{if(!data.session)loginView()});
+</script></body></html>
